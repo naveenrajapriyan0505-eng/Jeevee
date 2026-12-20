@@ -1,0 +1,12 @@
+{
+  "name": "online-service-shop",
+  "version": "1.0.0",
+  "description": "Mobile-friendly Tamil Nadu Online Service Shop & Xerox Copy Order website with WhatsApp integration.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

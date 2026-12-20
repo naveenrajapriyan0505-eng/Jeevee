@@ -1,0 +1,31 @@
+# Render Blueprint configuration
+# Option 1 (Active): Free Static Site on Render's global CDN (HTTPS, no spin-down)
+services:
+  - type: web
+    name: online-service-shop
+    runtime: static
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+# Option 2: If you later add a backend API (e.g. WhatsApp Business Cloud API),
+# replace the service block above with:
+# services:
+#   - type: web
+#     name: online-service-shop
+#     runtime: node
+#     buildCommand: npm install
+#     startCommand: npm start
+#     healthCheckPath: /healthz
